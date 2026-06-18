@@ -1,15 +1,24 @@
-# Random Number Generator
+# Random Number & Password Generator
 
-A Next.js web app that generates unique random numbers with a specified number of digits and zero-padding.
+A Next.js web app that generates unique random numbers and strong, customizable passwords.
 
 ## Features
 
+### Number Generator
 - Set the number of **digits** (1–10)
 - Set how many **unique numbers** to generate
 - All numbers are **zero-padded** (e.g. `002450` for 6 digits)
 - **No duplicates** in the generated list
 - Copy all results to clipboard
 - Edge case handling (e.g. requesting more numbers than possible)
+
+### Password Generator
+- Set the **number of characters** (length, 1–128)
+- Choose which character types to include: **uppercase letters**, **lowercase letters**, **numbers**, and **special characters**
+- Option to **exclude ambiguous characters** (`0`, `O`, `1`, `l`, `I`, `|`)
+- Option to **exclude duplicate characters** so no character repeats within a password
+- Generate multiple passwords at once and copy all results to clipboard
+- Passwords are generated with Node's `crypto` module for secure randomness
 
 ## Getting Started
 
@@ -40,14 +49,18 @@ vercel
 ```
 app/
   layout.js          # Root layout
-  page.js            # Main UI (form + results)
-  globals.css        # Tailwind base styles
+  page.js             # Main UI (tabs for Number Generator / Password Generator)
+  globals.css         # Tailwind base styles
   api/
     generate/
-      route.js       # POST /api/generate — returns unique zero-padded numbers
+      route.js        # POST /api/generate — returns unique zero-padded numbers
+    password/
+      route.js         # POST /api/password — returns generated passwords
 ```
 
 ## API
+
+### Numbers
 
 **POST** `/api/generate`
 
@@ -62,5 +75,32 @@ Response:
   "numbers": ["002450", "083921", "000074", ...],
   "digits": 6,
   "count": 10
+}
+```
+
+### Passwords
+
+**POST** `/api/password`
+
+Request body:
+```json
+{
+  "length": 16,
+  "count": 5,
+  "useUpper": true,
+  "useLower": true,
+  "useNumbers": true,
+  "useSpecial": true,
+  "excludeAmbiguous": false,
+  "excludeDuplicates": false
+}
+```
+
+Response:
+```json
+{
+  "passwords": ["aB3$kP9!qXz2Lm7@", ...],
+  "length": 16,
+  "count": 5
 }
 ```

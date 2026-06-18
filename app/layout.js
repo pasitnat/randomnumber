@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Random Number Generator',
-  description: 'Generate unique random numbers with a specified number of digits',
+  title: 'Random Number & Password Generator',
+  description: 'Generate unique random numbers or strong, customizable passwords',
 }
 
 export default function RootLayout({ children }) {
